@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - College AI Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="portal-container">
+        <!-- Sidebar -->
+        <aside class="portal-sidebar admin-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Panel</span>
+            </div>
+            
+            <nav class="portal-nav">
+                <div class="nav-section">
+                    <h4>Main</h4>
+                    <a href="#dashboard" class="nav-item active" onclick="showAdminSection('dashboard')">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#students" class="nav-item" onclick="showAdminSection('students')">
+                        <i class="fas fa-users"></i>
+                        <span>Students</span>
+                    </a>
+                    <a href="#faculty" class="nav-item" onclick="showAdminSection('faculty')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Academics</h4>
+                    <a href="#timetables" class="nav-item" onclick="showAdminSection('timetables')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Timetables</span>
+                    </a>
+                    <a href="#attendance" class="nav-item" onclick="showAdminSection('attendance')">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                    <a href="#exams" class="nav-item" onclick="showAdminSection('exams')">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Exams</span>
+                    </a>
+                    <a href="#projects" class="nav-item" onclick="showAdminSection('projects')">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Projects</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Content</h4>
+                    <a href="#notices" class="nav-item" onclick="showAdminSection('notices')">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Notices</span>
+                    </a>
+                    <a href="#events" class="nav-item" onclick="showAdminSection('events')">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Events</span>
+                    </a>
+                    <a href="#faqs" class="nav-item" onclick="showAdminSection('faqs')">
+                        <i class="fas fa-question-circle"></i>
+                        <span>FAQs</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>System</h4>
+                    <a href="#documents" class="nav-item" onclick="showAdminSection('documents')">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Documents</span>
+                    </a>
+                    <a href="#settings" class="nav-item" onclick="showAdminSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="portal-main">
+            <!-- Header -->
+            <header class="portal-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search students, faculty, notices...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    <div class="user-dropdown">
+                        <img src="assets/admin-avatar.png" alt="Admin" class="user-avatar">
+                        <span id="adminName">Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="admin-dashboard-section" class="portal-section active">
+                <div class="section-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Overview of college activities and statistics.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2,456</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>128</h3>
+                            <p>Faculty Members</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>342</h3>
+                            <p>Active Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,234</h3>
+                            <p>AI Queries Today</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-grid">
+                    <div class="admin-card wide">
+                        <div class="card-header">
+                            <h3>Recent Student Registrations</h3>
+                            <a href="#students">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>STU2024001</td>
+                                        <td>John Smith</td>
+                                        <td>Computer Science</td>
+                                        <td>Mar 10, 2026</td>
+                                        <td><span class="status-badge active">Approved</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>STU2024002</td>
+                                        <td>Sarah Johnson</td>
+                                        <td>Electronics</td>
+                                        <td>Mar 10, 2026</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>STU2024003</td>
+                                        <td>Michael Brown</td>
+                                        <td>Mechanical</td>
+                                        <td>Mar 9, 2026</td>
+                                        <td><span class="status-badge active">Approved</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>STU2024004</td>
+                                        <td>Emily Davis</td>
+                                        <td>Civil</td>
+                                        <td>Mar 9, 2026</td>
+                                        <td><span class="status-badge inactive">Rejected</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="card-header">
+                            <h3>Pending Approvals</h3>
+                            <a href="#approvals">View All</a>
+                        </div>
+                        <div class="pending-list">
+                            <div class="pending-item">
+                                <div class="pending-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="pending-info">
+                                    <h4>5 New Registrations</h4>
+                                    <p>Student accounts awaiting approval</p>
+                                </div>
+                                <button class="btn-small">Review</button>
+                            </div>
+                            <div class="pending-item">
+                                <div class="pending-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="pending-info">
+                                    <h4>12 Project Submissions</h4>
+                                    <p>Projects pending review</p>
+                                </div>
+                                <button class="btn-small">Review</button>
+                            </div>
+                            <div class="pending-item">
+                                <div class="pending-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="pending-info">
+                                    <h4>3 Document Uploads</h4>
+                                    <p>Documents awaiting verification</p>
+                                </div>
+                                <button class="btn-small">Review</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="card-header">
+                            <h3>AI Assistant Stats</h3>
+                            <a href="#analytics">View Analytics</a>
+                        </div>
+                        <div class="ai-stats">
+                            <div class="ai-stat-item">
+                                <span class="ai-stat-label">Total Queries</span>
+                                <span class="ai-stat-value">45,678</span>
+                            </div>
+                            <div class="ai-stat-item">
+                                <span class="ai-stat-label">Avg. Response Time</span>
+                                <span class="ai-stat-value">0.8s</span>
+                            </div>
+                            <div class="ai-stat-item">
+                                <span class="ai-stat-label">Success Rate</span>
+                                <span class="ai-stat-value">94.5%</span>
+                            </div>
+                            <div class="ai-stat-item">
+                                <span class="ai-stat-label">Active FAQs</span>
+                                <span class="ai-stat-value">256</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="card-header">
+                            <h3>Recent Notices</h3>
+                            <a href="#notices">Manage</a>
+                        </div>
+                        <div class="notice-admin-list">
+                            <div class="notice-admin-item">
+                                <div class="notice-priority high"></div>
+                                <div class="notice-content">
+                                    <h4>Mid-term Exam Schedule</h4>
+                                    <p>Posted 2 hours ago • 1,234 views</p>
+                                </div>
+                            </div>
+                            <div class="notice-admin-item">
+                                <div class="notice-priority medium"></div>
+                                <div class="notice-content">
+                                    <h4>Annual Day Registration Open</h4>
+                                    <p>Posted 1 day ago • 892 views</p>
+                                </div>
+                            </div>
+                            <div class="notice-admin-item">
+                                <div class="notice-priority low"></div>
+                                <div class="notice-content">
+                                    <h4>Library Hours Extended</h4>
+                                    <p>Posted 2 days ago • 567 views</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other Admin Sections -->
+            <section id="admin-students-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Student Management</h1>
+                    <p>Manage student accounts and records.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-users-cog"></i>
+                    <h2>Student Management</h2>
+                    <p>Student management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-faculty-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Faculty Management</h1>
+                    <p>Manage faculty accounts and assignments.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-user-tie"></i>
+                    <h2>Faculty Management</h2>
+                    <p>Faculty management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-timetables-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Timetable Management</h1>
+                    <p>Create and manage class schedules.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-calendar-week"></i>
+                    <h2>Timetable Management</h2>
+                    <p>Timetable management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-attendance-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Attendance Management</h1>
+                    <p>View and manage attendance records.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h2>Attendance Management</h2>
+                    <p>Attendance management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-exams-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Exam Management</h1>
+                    <p>Manage exam schedules and results.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-file-signature"></i>
+                    <h2>Exam Management</h2>
+                    <p>Exam management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-projects-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Project Management</h1>
+                    <p>Review and manage student projects.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-tasks"></i>
+                    <h2>Project Management</h2>
+                    <p>Project management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-notices-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Notice Management</h1>
+                    <p>Create and publish notices.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-bullhorn"></i>
+                    <h2>Notice Management</h2>
+                    <p>Notice management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-events-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Event Management</h1>
+                    <p>Manage campus events.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-calendar-day"></i>
+                    <h2>Event Management</h2>
+                    <p>Event management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-faqs-section" class="portal-section">
+                <div class="section-header">
+                    <h1>FAQ Management</h1>
+                    <p>Manage AI assistant knowledge base.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-question-circle"></i>
+                    <h2>FAQ Management</h2>
+                    <p>FAQ management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-documents-section" class="portal-section">
+                <div class="section-header">
+                    <h1>Document Management</h1>
+                    <p>Manage college documents.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-folder"></i>
+                    <h2>Document Management</h2>
+                    <p>Document management interface will be displayed here.</p>
+                </div>
+            </section>
+
+            <section id="admin-settings-section" class="portal-section">
+                <div class="section-header">
+                    <h1>System Settings</h1>
+                    <p>Configure system settings.</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-cogs"></i>
+                    <h2>System Settings</h2>
+                    <p>System settings interface will be displayed here.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
