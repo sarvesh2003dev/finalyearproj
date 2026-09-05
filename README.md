@@ -1,24 +1,23 @@
 # College AI Assistant
 
-A Django-based student support platform that combines a structured knowledge base, document intelligence, and project workflows in one deployable application.
+A full-stack college support portal built with Django and a responsive HTML/CSS/JavaScript interface. The project brings student services, authentication, admissions, and AI-assisted interactions into one focused experience.
 
 ## Highlights
 
-- Intelligent FAQ and document matching with TF-IDF and cosine similarity
-- REST APIs with authentication, profiles, and role-aware workflows
-- Project submissions with duplicate-content checks
-- Document processing and multimodal utilities with optional OCR support
-- Administration tools for FAQs, knowledge, approvals, and user management
-- Docker Compose deployment with PostgreSQL, Redis, Celery, and Nginx support
+- Student and administrator authentication flows
+- Student dashboard and college service pages
+- Admissions, faculty, and campus information views
+- AI-assistant style chat interface with a polished dark theme
+- Django models, views, serializers, URLs, and tests
+- Responsive frontend built with plain HTML, CSS, and JavaScript
 
 ## Technology
 
-**Backend:** Python, Django, Django REST Framework, Celery  
-**AI/NLP:** scikit-learn TF-IDF, cosine similarity, document extraction  
-**Data and infrastructure:** PostgreSQL, Redis, Docker, Nginx, Gunicorn  
-**Frontend:** HTML, CSS, JavaScript
+**Backend:** Python, Django, Django REST Framework  
+**Frontend:** HTML5, CSS3, JavaScript  
+**Styling:** Responsive dark UI with Font Awesome and Google Fonts
 
-## Quick start
+## Run locally
 
 ```bash
 git clone https://github.com/sarvesh2003dev/finalyearproj.git
@@ -26,31 +25,32 @@ cd finalyearproj
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env  # Windows
+pip install django djangorestframework django-cors-headers python-dotenv
 python manage.py migrate
 python manage.py runserver
 ```
 
-For the complete Windows and Docker workflows, see [SETUP.md](SETUP.md) and [RUN_WINDOWS.md](RUN_WINDOWS.md).
+Then open http://127.0.0.1:8000/ in your browser.
 
-## Repository layout
+## Project structure
 
 ```
-apps/                 Django applications and domain logic
-college_assistant/    Project settings, URLs, Celery, and WSGI
-frontend/              Static web interfaces
-requirements.txt       Core Python dependencies
-requirements-advanced-ocr.txt  Optional OCR dependencies
-Dockerfile             Container image
-docker-compose.yml     Local multi-service deployment
+*.html       Student, admin, admissions, and portal interfaces
+*.css        Responsive UI styles
+*.js         Frontend interactions and API helpers
+models.py    Student and application data models
+views.py     Web and API request handlers
+serializers.py  REST response serializers
+urls.py      Route definitions
+settings.py  Django configuration
+tests.py     Automated tests
 ```
 
 ## Configuration and safety
 
-Secrets belong in `.env`; use `.env.example` as the template. Local databases, uploads, logs, model artifacts, virtual environments, and other machine-generated files are intentionally excluded from version control.
+Use environment variables for production secrets. The repository keeps local databases, virtual environments, and machine-specific files out of version control.
 
 ## License
 
-See the repository license and project documentation for usage terms.
+See the repository license for usage terms.
 
